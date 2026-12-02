@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comments</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="page-card">
+    <h1>Hello {{ username or "Guest" }}!</h1>
+
+    <form class="form-card" method="post" action="{{ url_for('index') }}">
+      <p>
+        <label for="username">User Name:</label>
+        <input type="text" id="username" name="username" value="{{ username }}" required>
+      </p>
+      <p>
+        <label for="hashtags">Hashtags:</label>
+        <input type="text" id="hashtags" name="hashtags">
+      </p>
+      <p>
+        <label for="comment">Comment:</label>
+        <textarea id="comment" name="comment" required></textarea>
+      </p>
+      <button type="submit">Submit</button>
+    </form>
+
+    {% include "_search_form.html" %}
+
+    <h2>Comments</h2>
+    {% include "_comments_table.html" %}
+
+    <footer>
+      <p>Program author: Peter Petito</p>
+    </footer>
+    </main>
+  </body>
+</html>

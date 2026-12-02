@@ -1,0 +1,24 @@
+<table class="comments-table">
+  <thead>
+    <tr>
+      <th>Author</th>
+      <th>Date &amp; Time</th>
+      <th>Hashtags</th>
+      <th>Comment</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for saved_comment in comments %}
+    <tr>
+      <td>{{ saved_comment.author }}</td>
+      <td>{{ saved_comment.date_time }}</td>
+      <td class="hashtags">{{ saved_comment.hashtags }}</td>
+      <td class="comment-text">{{ saved_comment.comment }}</td>
+    </tr>
+    {% else %}
+    <tr>
+      <td colspan="4">No comments found.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

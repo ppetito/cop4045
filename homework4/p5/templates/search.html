@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Search Comments</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="page-card">
+    <h1>Search Results for {{ search_text or "all comments" }}{% if author %} by {{ author }}{% endif %}</h1>
+
+    <section class="form-card">
+      {% include "_search_form.html" %}
+    </section>
+    {% include "_comments_table.html" %}
+
+    <p class="back-link"><a href="{{ url_for('index') }}">Back to the main page</a></p>
+    </main>
+  </body>
+</html>

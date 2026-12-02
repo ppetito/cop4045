@@ -1,0 +1,11 @@
+<form class="search-form" method="get" action="{{ url_for('search') }}">
+  <p>
+    <label for="search-text">Search text:</label>
+    <input type="text" id="search-text" name="search_text" value="{{ search_text|default('') }}">
+  </p>
+  <p>
+    <label for="search-author">Author:</label>
+    <input type="text" id="search-author" name="author" value="{{ author|default('') }}">
+  </p>
+  <button type="submit">Search</button>
+</form>
